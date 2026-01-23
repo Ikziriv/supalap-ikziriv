@@ -1,72 +1,89 @@
-# SUPALAP CREATIVE / IKZIRIV (React)
-# Swiss Style Design
+# Supalap — Premium Web Experience
 
-A high-end, award-winning creative agency landing page featuring a "Swiss-Tech Minimalist" aesthetic and a high-performance "Liquid Mercury" shader background.
+![License](https://img.shields.io/github/license/Ikziriv/supalap-ikziriv)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat&logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
+
+<video src="./supalap-react.mp4" controls width="100%"></video>
+
+![Supalap Preview](./supalap-react.png)
+
+**Supalap** is a meticulously crafted web application that merges high-end UI/UX design with modern frontend engineering. Inspired by the award-winning aesthetics of Awwwards, this project showcases fluid transitions, immersive interactions, and a clean, minimalist design language.
 
 ## 🎨 Theme & Aesthetic
 **Swiss-Tech Minimalism** meets **Liquid Digital**.
-- **Typography**: Massive, negative-tracking headers using `Inter Variable` for a brutalist yet refined look.
+This project features a brutalist yet refined look, utilizing massive typography, negative tracking, and a high-performance "Liquid Mercury" shader background.
+- **Typography**: `Inter Variable` font for precise control over weight and spacing.
 - **Palette**: Pure Black, Stark White, and iridescent Liquid Mercury.
 - **Interaction**: Magnetic buttons, custom lag-cursor, and scroll-driven turbulence.
 
-## ✨ Features
-- **Liquid Mercury Background**: A custom FBO-driven GPGPU particle system (or analytical shader) simulating liquid metal that reacts to mouse movement.
-- **Magnetic Interactions**: Buttons and UI elements that magnetically snap to the cursor using spring physics.
-- **Smooth Scroll**: Integrated `lenis` for buttery smooth scroll experiences.
-- **Custom Cursor**: A lagged, blended cursor that enhances the immersive feel.
-- **Responsive Design**: Fully responsive layout that maintains the brutalist aesthetic across devices.
-- **Performance Optimized**: Lazy loading, manual chunk splitting, and asset optimization for 100/100 Lighthouse scores.
+## 🚀 Key Features
 
-## 🛠️ Technical Stack
-- **Framework**: React 19 + Vite 6
-- **Language**: TypeScript
-- **Styling**: 
-  - CSS Modules / Vanilla CSS (with CSS Variables for design tokens)
-  - `clsx` for conditional classes
+- **Awwwards-Grade UI:** Focus on typography, whitespace, and visual hierarchy.
+- **Liquid Mercury Background:** A custom FBO-driven GPGPU particle system simulating liquid metal that reacts to mouse movement.
+- **Fluid Animations:** Seamless motion design integrated with `gsap` and `framer-motion`.
+- **Magnetic Interactions:** Buttons and UI elements that magnetically snap to the cursor using spring physics.
+- **Performance Optimized:** Lazy loading, manual chunk splitting, and asset optimization for 100/100 Lighthouse scores.
+- **Type-Safe Development:** Built with TypeScript for robust and scalable code.
+
+## 🛠️ Tech Stack
+
+- **Core:** [React 19](https://react.dev/) + [Vite 6](https://vitejs.dev/)
+- **Logic:** [TypeScript](https://www.typescriptlang.org/)
+- **Styling:** 
+  - CSS Modules / Vanilla CSS
   - Tailwind CSS v4 (configured for utility classes)
-- **Animation**: 
-  - `gsap` (GreenSock) for complex ScrollTriggers and timelines.
-  - `framer-motion` for UI transitions and spring physics.
-- **3D / WebGL**: 
+  - `clsx` for conditional classes
+- **Animation:** 
+  - `gsap` (GreenSock) for complex ScrollTriggers.
+  - `framer-motion` for UI transitions.
+- **3D / WebGL:** 
   - `three.js` (r160+)
-  - Custom GLSL Shaders for the liquid effect.
-- **Fonts**: `@fontsource-variable/inter` for performance and flexibility.
-- **Testing**: `vitest` + `@testing-library/react`
+  - Custom GLSL Shaders.
+- **Testing:** `vitest` + `@testing-library/react`
 
-## 🚀 Deployment & Build
+## 📂 Getting Started
 
-### Asset Strategy (CLS Prevention)
-To ensure a Layout Shift (CLS) of 0:
-1. **Fonts**: We use `@fontsource/inter` variable font.
-   - **Strategy**: Preload the woff2 file in `index.html` if critical, or rely on Fontsource's CSS injection which handles `font-display: swap`.
-2. **Environment Maps**: The Liquid background uses analytical lighting in the shader, avoiding large `.exr` downloads.
-3. **Lazy Loading**: The heavy `LiquidCanvas` component is `React.lazy` loaded to prioritize the LCP (Largest Contentful Paint).
+### Prerequisites
+Ensure you have [Node.js](https://nodejs.org/) (v18+ recommended) installed on your machine.
 
-### Build Implementation
-The project is configured with **Manual Chunk Splitting** in `vite.config.ts` to keep the initial JS bundle lightweight:
-- `vendor-react`: Core framework files.
-- `vendor-3d`: Three.js (~600kb parsed) is isolated and loaded only when needed.
-- `vendor-anim`: GSAP logic.
+### Installation
 
-### Commands
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/Ikziriv/supalap-ikziriv.git
+   ```
+
+2. **Navigate to the project directory:**
+   ```bash
+   cd supalap-ikziriv/supalap-react
+   ```
+
+3. **Install dependencies:**
+   ```bash
+   npm install
+   # or
+   bun install
+   ```
+
+### Development Commands
 ```bash
-# Install dependencies (use bun or npm)
-npm install
-# or
-bun install
-
 # Start development server
 npm run dev
 
 # Run Tests
 npm run test
 
+# Run tests with UI
+npm run test -- --ui
+
 # Build for production
 npm run build
-# Output will be in /dist ready for any static host (Vercel/Netlify)
 ```
 
-## 📂 Project Structure
+## 🏗️ Architecture & Deployment
+
+### Project Structure
 ```
 src/
 ├── components/
@@ -87,16 +104,14 @@ src/
 └── setupTests.ts           # Vitest configuration files
 ```
 
-## 🧪 Testing
-The project uses **Vitest** for unit and integration testing.
+### Build Strategy
+The project is configured with **Manual Chunk Splitting** in `vite.config.ts` to keep the initial JS bundle lightweight:
+- `vendor-react`: Core framework files.
+- `vendor-3d`: Three.js is isolated and loaded only when needed.
+- `vendor-anim`: GSAP logic.
 
-```bash
-# Run all tests
-npm run test
-
-# Run tests with UI
-npm run test -- --ui
-
-# Run coverage
-npm run test -- --coverage
-```
+### CLS Prevention
+To ensure a Layout Shift (CLS) of 0:
+1. **Fonts**: Preloaded `@fontsource/inter` variable font.
+2. **Environment Maps**: Analytical lighting in shaders to avoid large downloads.
+3. **Lazy Loading**: Heavy components like `LiquidCanvas` are lazy-loaded to prioritize LCP.
