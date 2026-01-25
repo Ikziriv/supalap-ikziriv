@@ -4,18 +4,39 @@
 
 [![Supalap Cover Board](./cover-board.png)](https://www.behance.net/gallery/241996183/SUPALAP-Creative-Landing-Page-UI-Lab?platform=direct)
 
-**Supalap** is a meticulously crafted web application that merges high-end UI/UX design with modern frontend engineering.
+**Supalap** represents the convergence of high-fidelity design and advanced engineering. It serves as a laboratory for premium web experiences, exploring the cutting edge of UI/UX, animation, and full-stack performance.
 
-## 🚀 Project Location
+## ⚡ Ecosystem
 
-The main React application and documentation are located in the `supalap-react` directory.
+This monorepo houses multiple specialized projects, each focusing on a distinct aspect of modern web development.
 
-👉 **[Go to supalap-react documentation](./supalap-react/README.md)**
+### 🎨 [Supalap React](./supalap-react/README.md)
+**The Creative Frontend Engine**
+Focused on immersive visuals, fluid animations, and high-performance rendering.
+- **Tech Stack:** React 19, Vite, GSAP, Three.js, Lenis Scroll.
+- **Key Features:** WebGL experiences, micro-interactions, complex layouts.
 
-## 📂 Repository Structure
+### 🛠️ [Supalap TanStack](./supalap-tanstack/README.md)
+**The Full-Stack Foundation**
+Built for scalability, type-safety, and robust application architecture.
+- **Tech Stack:** TanStack Start, TanStack Router, SSR, TypeScript.
+- **Key Features:** File-based routing, type-safe data fetching, server-side rendering.
 
+## 🚀 Getting Started
+
+To explore a specific project, navigate to its directory:
+
+```bash
+# Creative/Visuals
+cd supalap-react
+npm install
+npm run dev
+
+# Full-Stack/Architecture
+cd supalap-tanstack
+npm install
+npm run dev
 ```
-supalap-ikziriv/
-├── supalap-react/      # Main application source code (React + Vite)
-└── README.md           # This file
-```
+
+---
+<p align="center">© 2025 Supalap. Crafted with precision.</p>
